@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="We’re developing OLUS to explore how digital-unit activity could be kept distinct from, and transparently mapped to, measurable sustainability indicators.">
+  <title>Markaroni — Ortho-linked Unit System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090a0d; --panel:#11141a; --panel2:#171b23; --text:#f4f5f7;
+      --muted:#a4aab5; --dim:#747c89; --gold:#f2c744; --gold2:#ffdf78;
+      --line:rgba(255,255,255,.09); --goldline:rgba(242,199,68,.28);
+      --max:1120px; --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{
+      margin:0;min-width:320px;color:var(--text);
+      font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;
+      background:
+        radial-gradient(ellipse at 82% 0%,rgba(242,199,68,.105),transparent 34rem),
+        linear-gradient(rgba(242,199,68,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(242,199,68,.025) 1px,transparent 1px),var(--bg);
+      background-size:auto,52px 52px,52px 52px,auto;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--gold2);text-decoration:none}
+    a:hover{color:#fff1bd}
+    button{font:inherit}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--gold);color:#111;padding:9px 13px;border-radius:8px}
+    .skip:focus{top:12px}
+    .topline{height:1px;background:linear-gradient(90deg,transparent,var(--goldline),transparent)}
+    .header{position:absolute;top:0;left:0;right:0;z-index:5;padding:22px 0}
+    .header-inner{display:flex;justify-content:flex-end}
+    .follow{
+      display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid var(--goldline);
+      border-radius:999px;background:rgba(12,13,16,.72);color:var(--gold2);font-weight:700;font-size:.86rem;
+      backdrop-filter:blur(12px);transition:.2s ease;
+    }
+    .follow:hover{background:var(--gold);border-color:var(--gold);color:#111;transform:translateY(-2px)}
+    .hero{min-height:690px;display:flex;align-items:center;padding:140px 0 92px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero:after{
+      content:"";position:absolute;width:440px;height:440px;right:-130px;top:130px;border:1px solid rgba(242,199,68,.12);
+      border-radius:50%;box-shadow:0 0 0 45px rgba(242,199,68,.018),0 0 0 95px rgba(242,199,68,.012);pointer-events:none
+    }
+    .hero-content{max-width:830px;position:relative;z-index:1}
+    .overline{color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif}
+    h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.99;letter-spacing:-.075em;margin:22px 0 24px;max-width:900px}
+    .gold{color:var(--gold2)}
+    .lead{max-width:700px;color:#b8bdc7;font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:0 19px;border:1px solid var(--goldline);border-radius:11px;font-weight:700;font-size:.92rem;transition:.2s ease}
+    .btn:hover{transform:translateY(-2px);text-decoration:none}
+    .btn-main{background:var(--gold);border-color:var(--gold);color:#111}
+    .btn-main:hover{background:var(--gold2);color:#111}
+    .btn-quiet{background:rgba(255,255,255,.025);color:var(--text)}
+    .micro{margin-top:22px;color:var(--dim);font-size:.84rem}
+    .micro strong{color:var(--muted)}
+    .section{padding:88px 0;border-bottom:1px solid var(--line)}
+    .section-head{max-width:740px;margin-bottom:36px}
+    .eyebrow{font-size:.72rem;color:var(--gold);letter-spacing:.17em;font-weight:700;text-transform:uppercase;margin:0 0 10px}
+    h2{font-size:clamp(2rem,4.5vw,3.15rem);line-height:1.1;letter-spacing:-.055em;margin:0 0 14px}
+    .intro{color:var(--muted);margin:0;max-width:680px}
+    .architecture{display:grid;grid-template-columns:290px 1fr;gap:18px}
+    .tab-list{display:grid;gap:9px;align-content:start}
+    .tab{
+      text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);
+      padding:17px 18px;border-radius:12px;cursor:pointer;transition:.2s ease
+    }
+    .tab span{display:block;color:var(--dim);font-size:.7rem;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+    .tab strong{font-family:"Space Grotesk",sans-serif;font-size:1rem;color:inherit}
+    .tab[aria-selected="true"]{border-color:var(--goldline);background:var(--gold-wash,rgba(242,199,68,.08));color:var(--text)}
+    .tab[aria-selected="true"] strong{color:var(--gold2)}
+    .detail-panel{min-height:280px;padding:clamp(23px,4vw,36px);border:1px solid var(--goldline);border-radius:var(--radius);background:linear-gradient(145deg,rgba(242,199,68,.065),rgba(255,255,255,.018))}
+    .detail-panel .tag{color:var(--gold);font-size:.73rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+    .detail-panel h3{font-size:1.6rem;margin:12px 0}
+    .detail-panel p{color:var(--muted);max-width:650px;margin:0}
+    .detail-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+    .pill{font-size:.8rem;color:#d4d7de;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.16)}
+    .sdg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .sdg-card,.feature-card,.ecosystem-card{
+      border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+      transition:border-color .2s ease,transform .2s ease
+    }
+    .sdg-card:hover,.feature-card:hover,.ecosystem-card:hover{border-color:var(--goldline);transform:translateY(-3px)}
+    .sdg-card{padding:25px;display:flex;gap:17px;min-height:175px}
+    .sdg-no{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(242,199,68,.09);border:1px solid var(--goldline);color:var(--gold2);font:700 1rem "Space Grotesk"}
+    .sdg-card h3,.feature-card h3,.ecosystem-card h3{font-size:1.12rem;margin:0 0 8px}
+    .sdg-card p,.feature-card p,.ecosystem-card p{font-size:.92rem;color:var(--muted);margin:0}
+    .note{padding:19px 22px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(242,199,68,.055);color:var(--muted);font-size:.9rem;margin-top:22px}
+    .note strong{color:var(--text)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .feature-card{padding:23px;min-height:195px}
+    .feature-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--gold2);background:var(--gold-wash);border:1px solid var(--goldline);font-size:1.05rem;margin-bottom:22px}
+    .roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .roadmap-item{padding:19px;border-top:1px solid var(--goldline);background:rgba(255,255,255,.02);border-radius:0 0 12px 12px}
+    .roadmap-item small{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin-bottom:9px}
+    .roadmap-item strong{font-family:"Space Grotesk";font-size:.98rem}
+    .roadmap-item p{color:var(--muted);font-size:.84rem;margin:8px 0 0}
+    .ecosystem{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .ecosystem-card{padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+    .ecosystem-card .mini{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:13px}
+    .ecosystem-card h3{font-size:1.45rem}
+    .ecosystem-card p{max-width:470px}
+    .ecosystem-card .btn{margin-top:23px}
+    .faq{display:grid;gap:10px}
+    details{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+    details[open]{border-color:var(--goldline)}
+    summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px;cursor:pointer;font-weight:700}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";color:var(--gold);font-size:1.25rem;font-weight:400}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:.92rem;margin:12px 0 0;max-width:800px}
+    footer{padding:32px 0 42px}
+    .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;color:var(--dim);font-size:.84rem}
+    .footer-row a{color:var(--muted)}
+    .footer-nav{display:flex;gap:18px;flex-wrap:wrap}
+    .disclaimer{font-size:.8rem;color:var(--dim);max-width:850px;margin-top:20px}
+    @media(max-width:850px){
+      .architecture{grid-template-columns:1fr}
+      .tab-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .tab{padding:13px}
+      .tab strong{font-size:.9rem}
+      .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:600px){
+      .wrap{width:calc(100% - 32px)}
+      .header{padding:14px 0}
+      .follow{padding:9px 13px;font-size:.82rem}
+      .hero{min-height:unset;padding:125px 0 72px}
+      .hero:after{width:250px;height:250px;right:-165px;top:170px}
+      h1{font-size:clamp(2.85rem,14vw,4.4rem);margin:18px 0}
+      .lead{font-size:1rem}
+      .hero-actions{display:grid;grid-template-columns:1fr}
+      .btn{width:100%}
+      .section{padding:66px 0}
+      .tab-list{grid-template-columns:1fr}
+      .tab{display:flex;align-items:center;gap:12px}
+      .tab span{min-width:30px;margin:0}
+      .detail-panel{min-height:unset}
+      .sdg-grid,.ecosystem{grid-template-columns:1fr}
+      .sdg-card{padding:20px;min-height:unset}
+      .feature-grid{grid-template-columns:1fr}
+      .feature-card{min-height:unset}
+      .roadmap{grid-template-columns:1fr 1fr}
+      .roadmap-item{padding:15px}
+      .footer-row{display:grid}
+    }
+    @media(max-width:370px){.roadmap{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topline"></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="follow" href="https://x.com/MarkaroniOLUS" target="_blank" rel="noopener noreferrer" aria-label="Follow Markaroni OLUS on X">
+        Follow on X <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="overline">Markaroni presents</div>
+        <h1>Ortho-linked<br><span class="gold">Unit System.</span></h1>
+        <p class="lead">
+          We’re working on an idea: what if a digital unit and the records describing its real-world impact were kept separate? That’s the thinking behind OLUS. We want to see whether the two can be connected transparently, using relevant UN Sustainable Development Goal indicators where they genuinely fit.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#architecture">Explore the architecture <span aria-hidden="true">→</span></a>
+          <a class="btn btn-quiet" href="https://edusphere.free.nf/" target="_blank" rel="noopener noreferrer">Explore EduSphere ↗</a>
+        </div>
+        <p class="micro"><strong>We’re at the concept and documentation stage.</strong> This site is here to explain the idea. There’s no token sale, wallet, exchange, or transfer service here.</p>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / How we’re putting it together</p>
+          <h2>Keep the parts separate.</h2>
+          <p class="intro">This is how we’re currently breaking the idea down. It isn’t a finished technical specification yet. Before anyone can properly judge it, we’ll need to publish the unit formula, the mapping method, and the rules for checking the evidence.</p>
+        </div>
+        <div class="architecture">
+          <div class="tab-list" role="tablist" aria-label="OLUS architecture layers">
+            <button class="tab" id="tab-unit" role="tab" aria-selected="true" aria-controls="panel-architecture" tabindex="0" data-tab="unit"><span>01</span><strong>Unit layer</strong></button>
+            <button class="tab" id="tab-impact" role="tab" aria-selected="false" aria-controls="panel-architecture" tabindex="-1" data-tab="impact"><span>02</span><strong>Impact layer</strong></button>
+            <button class="tab" id="tab-audit" role="tab" aria-selected="false" aria-controls="panel-architecture" tabindex="-1" data-tab="audit"><span>03</span><strong>Verification layer</strong></button>
+          </div>
+          <div class="detail-panel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-unit" tabindex="0">
+            <div class="tag" id="panel-tag">Layer 01 / Unit structure</div>
+            <h3 id="panel-title">Define the unit independently.</h3>
+            <p id="panel-copy">First things first: we need to define one unit, what it represents, and what someone can do with it. That definition has to make sense on its own. It shouldn’t rely on a sustainability claim to give the unit meaning.</p>
+            <div class="detail-points" id="panel-points">
+              <span class="pill">Unit definition</span><span class="pill">Issuance rules</span><span class="pill">Transfer logic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sdgs">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Sustainability and measurement</p>
+          <h2>Start with goals we can actually measure.</h2>
+          <p class="intro">We’re looking at two areas to start with. If we connect any project activity to an SDG, we should name the actual target or indicator and show where the supporting information came from.</p>
+        </div>
+        <div class="sdg-grid">
+          <article class="sdg-card">
+            <div class="sdg-no" aria-hidden="true">07</div>
+            <div><h3>Affordable and clean energy</h3><p>We’d like to explore whether clearer records can help people understand energy sources, access, reliability, and resource use. We’re not claiming that OLUS has already improved any of these.</p></div>
+          </article>
+          <article class="sdg-card">
+            <div class="sdg-no" aria-hidden="true">12</div>
+            <div><h3>Responsible consumption and production</h3><p>We also want to look at whether resource use, production inputs, and end-use activity can be recorded clearly enough for other people to check.</p></div>
+          </article>
+        </div>
+        <div class="note"><strong>Evidence before impact claims.</strong> Putting an activity under an SDG label doesn’t mean the project has delivered that outcome. If we publish impact figures, we’ll need to explain the method, show the source data, describe how it was checked, and be upfront about what we still don’t know.</div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / How we want to build it</p>
+          <h2>Make it possible to check our work.</h2>
+          <p class="intro">We don’t want people to take the idea on trust. We want to document it well enough that others can understand it, test it, and tell us where it falls short.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">◇</div><h3>Orthogonal data model</h3><p>Keep the definition of the unit separate from any extra information used to describe activity or possible impact.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">⌁</div><h3>Target-level mapping</h3><p>Name the relevant SDG target or indicator instead of using a broad sustainability label and leaving it at that.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">▤</div><h3>Transparent methodology</h3><p>Show how the numbers were worked out, where the data came from, and what the method cannot tell us.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">✓</div><h3>Independent review</h3><p>Set up checks that people outside the project team can understand and review.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">↗</div><h3>Interoperable records</h3><p>Make the records clear and usable beyond this website or any one platform.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">◎</div><h3>Versioned disclosures</h3><p>Keep a record of changes, so it’s clear what we’re proposing now and what has been replaced.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 / Next steps</p>
+          <h2>Four things on our list.</h2>
+          <p class="intro">Here’s what we want to tackle next. None of these steps is being presented as finished.</p>
+        </div>
+        <div class="roadmap">
+          <div class="roadmap-item"><small>Stage 01</small><strong>Define the unit</strong><p>Publish terminology, boundaries, and the unit formula.</p></div>
+          <div class="roadmap-item"><small>Stage 02</small><strong>Specify the mapping</strong><p>Identify SDG targets, indicators, and data sources.</p></div>
+          <div class="roadmap-item"><small>Stage 03</small><strong>Design verification</strong><p>Document validation, audit, and correction procedures.</p></div>
+          <div class="roadmap-item"><small>Stage 04</small><strong>Publish evidence</strong><p>Release test results, limitations, and revision history.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">05 / Around the project</p>
+          <h2>There’s more to explore.</h2>
+          <p class="intro">You can also visit EduSphere, our education-platform link, below.</p>
+        </div>
+        <div class="ecosystem">
+          <article class="ecosystem-card">
+            <div class="mini">Current project</div>
+            <h3>Markaroni / OLUS</h3>
+            <p>Notes about OLUS, how we’re thinking about its design, and how we might map relevant activity to sustainability indicators.</p>
+            <a class="btn btn-quiet" href="#architecture">Explore OLUS ↓</a>
+          </article>
+          <article class="ecosystem-card">
+            <div class="mini">Education platform</div>
+            <h3>EduSphere</h3>
+            <p>EduSphere is an education platform. Visit its website to see the features and resources currently available.</p>
+            <a class="btn btn-main" href="https://edusphere.free.nf/" target="_blank" rel="noopener noreferrer">Visit EduSphere ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">06 / Questions</p>
+          <h2>Questions we’ve been asked.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>What is Markaroni?</summary><p>Markaroni is where we’re developing the OLUS idea. The basic question is whether a digital unit can be defined on its own, while related activity is recorded separately against relevant sustainability indicators.</p></details>
+          <details><summary>What does “Ortho-linked” mean?</summary><p>We use “Ortho-linked” to describe the way the model keeps its different parts separate instead of combining everything into one score. We’ll explain the technical definition properly in the specification.</p></details>
+          <details><summary>Can I buy or transfer tokens on this website?</summary><p>No. This site is for information only. There are no token purchases, wallets, transfers, exchange services, or investment offers here.</p></details>
+          <details><summary>Is OLUS endorsed or certified by the United Nations?</summary><p>No. The UN has not endorsed or certified OLUS, and it is not affiliated with the project. We refer to the SDGs only as a set of goals and indicators we may be able to use for comparison.</p></details>
+          <details><summary>Is EduSphere technically integrated with OLUS?</summary><p>Not at the moment. The link simply takes you to the EduSphere website; there is no technical integration between the two projects.</p></details>
+          <details><summary>Where will technical updates appear?</summary><p>Follow <a href="https://x.com/MarkaroniOLUS" target="_blank" rel="noopener noreferrer">@MarkaroniOLUS on X</a> for project notes and announcements.</p></details>
+        </div>
+        <p class="disclaimer">OLUS is still a work in progress, so what you read here may change. This page is for information only; it is not financial, investment, tax, legal, or sustainability-certification advice. The UN has not endorsed or approved this project.</p>
+      </div>
+    </section>
+  </main>
+
+
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <span>© <span id="year">2026</span> Markaroni · Ortho-linked Unit System</span>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#architecture">Framework</a><a href="#sdgs">SDG focus</a><a href="https://edusphere.free.nf/" target="_blank" rel="noopener noreferrer">EduSphere ↗</a><a href="https://x.com/MarkaroniOLUS" target="_blank" rel="noopener noreferrer">X ↗</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        This site is for information only. We do not currently sell or issue tokens, provide wallets, hold or transfer digital assets, or run an exchange. Nothing here is financial, investment, tax, or legal advice, and we are not claiming UN endorsement or verified sustainability impact.
+      </p>
+      <p class="disclaimer">
+        We’ll need to follow the laws that apply to whatever the project actually does. For example, sections 4 and 10A of the <a href="https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en" target="_blank" rel="noopener noreferrer">Information Technology Act, 2000</a> deal with electronic records and contracts. Sections 10, 23 and 28 of the <a href="https://www.indiacode.nic.in/handle/123456789/12845" target="_blank" rel="noopener noreferrer">Indian Contract Act, 1872</a> concern valid contracts, lawful objects and limits on restrictions on legal proceedings. If we offer goods or services to consumers, the <a href="https://www.indiacode.nic.in/indiacode/handle/123456789/15256?view_type=browse" target="_blank" rel="noopener noreferrer">Consumer Protection Act, 2019</a> may apply, including sections 2(28) and 2(47) on misleading advertisements and unfair trade practices.
+      </p>
+      <p class="disclaimer">
+        If we collect or use personal data, the <a href="https://www.indiacode.nic.in/indiacode/handle/123456789/22037?view_type=browse" target="_blank" rel="noopener noreferrer">Digital Personal Data Protection Act, 2023</a> applies according to its commencement notifications; its provisions are being brought into force in stages. If a future unit meets the definition of a virtual digital asset in section 2(111) of the <a href="https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025</a>, relevant tax and reporting rules may apply. The <a href="https://www.indiacode.nic.in/bitstream/123456789/2036/5/A2003-15.pdf" target="_blank" rel="noopener noreferrer">Prevention of Money-laundering Act, 2002</a>, the related rules and the Government’s 7 March 2023 notification and the related <a href="https://fiuindia.gov.in/pdfs/AML_legislation/AMLCFTguidelines10032023.pdf" target="_blank" rel="noopener noreferrer">FIU-India guidelines</a> may also apply to businesses carrying out specified virtual-digital-asset services. These laws depend on the activity and circumstances; mentioning them here does not mean we currently provide those services.
+      </p>
+      <p class="disclaimer">
+        These terms are governed by Indian law. To the extent permitted by law, all disputes relating to this website or the project information on it shall be subject to the exclusive jurisdiction of the competent courts in West Bengal, India, provided those courts already have territorial jurisdiction under section 20 of the <a href="https://indiacode.ecourtsindia.com/cpc/section/20/" target="_blank" rel="noopener noreferrer">Code of Civil Procedure, 1908</a>. This clause does not take away any non-waivable statutory right or give a court jurisdiction it would not otherwise have. Section 28 of the Indian Contract Act, 1872 also limits agreements that restrict legal proceedings.
+      </p>
+      <p class="disclaimer">Project contact: @science_boyyy</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const content = {
+        unit: {
+          tag: "Layer 01 / Unit structure",
+          title: "Define the unit independently.",
+          copy: "First things first: we need to define one unit, what it represents, and what someone can do with it. That definition has to make sense on its own. It shouldn’t rely on a sustainability claim to give the unit meaning.",
+          points: ["Unit definition", "Issuance rules", "Transfer logic"]
+        },
+        impact: {
+          tag: "Layer 02 / Goal-linked metadata",
+          title: "Describe activity without conflating it with value.",
+          copy: "Then we can look at whether particular activity connects to a specific SDG target or indicator. The connection needs an explanation and evidence. A label on its own doesn’t prove that anything has improved.",
+          points: ["SDG target references", "Indicator selection", "Data provenance"]
+        },
+        audit: {
+          tag: "Layer 03 / Verification",
+          title: "Make the evidence reviewable.",
+          copy: "Finally, we need a way to check the records, correct mistakes, and let other people review the evidence. If a result can’t be checked, we shouldn’t present it as verified.",
+          points: ["Validation criteria", "Audit trail", "Revision history"]
+        }
+      };
+      const tabs = [...document.querySelectorAll("[data-tab]")];
+      const panel = document.getElementById("panel-architecture");
+      const tag = document.getElementById("panel-tag");
+      const title = document.getElementById("panel-title");
+      const copy = document.getElementById("panel-copy");
+      const points = document.getElementById("panel-points");
+
+      function activate(tab, moveFocus = false) {
+        const key = tab.dataset.tab;
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+        const item = content[key];
+        tag.textContent = item.tag;
+        title.textContent = item.title;
+        copy.textContent = item.copy;
+        points.replaceChildren(...item.points.map(label => {
+          const span = document.createElement("span");
+          span.className = "pill";
+          span.textContent = label;
+          return span;
+        }));
+        panel.setAttribute("aria-labelledby", tab.id);
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activate(tab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else if (["ArrowDown", "ArrowRight"].includes(event.key)) next = (index + 1) % tabs.length;
+          else next = (index - 1 + tabs.length) % tabs.length;
+          activate(tabs[next], true);
+        });
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
